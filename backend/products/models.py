@@ -1,5 +1,5 @@
 from django.db import models
-
+from users.models import UserProfile
 
 class Category(models.Model):
     name = models.CharField(max_length=100)
@@ -16,6 +16,21 @@ class Product(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
     stock = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    artisan = models.ForeignKey(
+    UserProfile,
+    on_delete=models.CASCADE,
+    related_name='products',
+    limit_choices_to={'role': 'ARTISAN'},
+    null=True,
+    blank=True
+)
+    image = models.ImageField(
+    upload_to='products/',
+    null=True,
+    blank=True
+)
+    
 
     def __str__(self):
         return self.name
