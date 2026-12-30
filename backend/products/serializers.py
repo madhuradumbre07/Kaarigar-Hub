@@ -1,5 +1,7 @@
+
 from rest_framework import serializers
-from .models import Product
+from config.image_validation import validate_image_upload
+from .models import Product, Category
 
 
 class ProductSerializer(serializers.ModelSerializer):
@@ -15,3 +17,13 @@ class ProductSerializer(serializers.ModelSerializer):
                 "Price must be greater than zero."
             )
         return value
+
+    def validate_image(self, value):
+        return validate_image_upload(value)
+
+
+class CategorySerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Category
+        fields = '__all__'

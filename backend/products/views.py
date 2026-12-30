@@ -2,9 +2,9 @@
 from rest_framework import generics
 from rest_framework.filters import SearchFilter
 from django_filters.rest_framework import DjangoFilterBackend
-
-from .models import Product
-from .serializers import ProductSerializer
+from rest_framework.permissions import AllowAny
+from .models import Product, Category
+from .serializers import ProductSerializer, CategorySerializer
 from .permissions import IsArtisanOrReadOnly
 from .pagination import ProductPagination
 
@@ -12,7 +12,7 @@ from .pagination import ProductPagination
 # API to list all products and create new products
 class ProductListCreateAPIView(generics.ListCreateAPIView):
 
-    queryset = Product.objects.all()
+    queryset = Product.objects.all().order_by('-created_at', '-id')
     serializer_class = ProductSerializer
     permission_classes = [IsArtisanOrReadOnly]
 
@@ -32,6 +32,15 @@ class ProductListCreateAPIView(generics.ListCreateAPIView):
 # API to retrieve, update and delete individual products
 class ProductDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
 
-    queryset = Product.objects.all()
+    queryset = Product.objects.all().order_by('-created_at', '-id')
     serializer_class = ProductSerializer
     permission_classes = [IsArtisanOrReadOnly]
+
+
+
+# API to list all product categories
+class CategoryListAPIView(generics.ListAPIView):
+
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+    permission_classes = [AllowAny]
